@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Saroj | AI Application Engineer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=Geist:wght@300;400;700&amp;family=Geist+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#00422b",
+                        "surface-container-high": "#232a34",
+                        "secondary": "#4de082",
+                        "on-surface-variant": "#bbcabf",
+                        "on-tertiary-container": "#31394d",
+                        "inverse-primary": "#006c49",
+                        "primary-container": "#10b981",
+                        "surface-bright": "#333a44",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "primary-fixed-dim": "#4edea3",
+                        "surface-container-low": "#151c25",
+                        "inverse-on-surface": "#2a313b",
+                        "on-error": "#690005",
+                        "glass-surface": "rgba(255, 255, 255, 0.05)",
+                        "surface-tint": "#4edea3",
+                        "on-secondary-fixed-variant": "#005227",
+                        "primary": "#4edea3",
+                        "on-tertiary": "#283044",
+                        "error-container": "#93000a",
+                        "surface-variant": "#2e353f",
+                        "on-secondary-fixed": "#00210c",
+                        "outline-variant": "#3c4a42",
+                        "tertiary-container": "#9ba2bb",
+                        "on-surface": "#dce3f0",
+                        "surface-container-highest": "#2e353f",
+                        "on-primary-fixed-variant": "#005236",
+                        "secondary-container": "#00b55d",
+                        "on-primary": "#003824",
+                        "on-tertiary-fixed": "#131b2e",
+                        "background": "#0d141d",
+                        "glass-border": "rgba(255, 255, 255, 0.15)",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "surface-container": "#192029",
+                        "tertiary": "#bec6e0",
+                        "secondary-fixed-dim": "#4de082",
+                        "secondary-fixed": "#6dfe9c",
+                        "outline": "#86948a",
+                        "on-background": "#dce3f0",
+                        "on-secondary-container": "#003e1c",
+                        "surface-container-lowest": "#080f17",
+                        "error": "#ffb4ab",
+                        "surface": "#0d141d",
+                        "on-primary-fixed": "#002113",
+                        "inverse-surface": "#dce3f0",
+                        "accent-glow": "rgba(16, 185, 129, 0.3)",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#dae2fd",
+                        "bg-slate": "#0F172A",
+                        "primary-fixed": "#6ffbbe",
+                        "surface-dim": "#0d141d",
+                        "on-secondary": "#003919"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "grid-gutter": "32px",
+                        "card-padding": "24px",
+                        "section-gap-mobile": "64px",
+                        "inline-gap": "16px",
+                        "section-gap-desktop": "96px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "label-md": ["Geist"],
+                        "display-hero-mobile": ["Geist"],
+                        "body-md": ["Inter"],
+                        "display-hero": ["Geist"],
+                        "code-sm": ["Geist Mono"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "300"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "300"}],
+                        "body-lg": ["24px", {"lineHeight": "1.6", "fontWeight": "300"}],
+                        "label-md": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "display-hero-mobile": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-hero": ["96px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "code-sm": ["12px", {"lineHeight": "1.5", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0d141d;
+            color: #dce3f0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .pulse-glow {
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+            animation: pulse 2s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+        }
+        .tech-tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+        }
+        .tech-tag:hover {
+            border-color: #4edea3;
+            background: rgba(78, 222, 163, 0.1);
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #mobileNav.active {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-background selection:bg-primary-container/30">
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full z-50 bg-background/80 dark:bg-background/80 backdrop-blur-xl border-b border-glass-border">
+<nav class="flex justify-between items-center px-grid-gutter max-w-container-max mx-auto h-20">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="terminal">terminal</span>
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tighter">Saroj</span>
+</div>
+<div class="hidden md:flex items-center gap-8 font-label-md text-label-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#about">About</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#skills">Skills</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#work">Work</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#certs">Certs</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#experience">Experience</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#contact">Contact</a>
+
+<a href="./assests/docs/Saroj_Resume.pdf" 
+   download="Saroj_Resume.pdf" 
+   class="inline-block bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-bold active:scale-95 transition-transform text-center no-underline">
+    Resume
+</a>
+</div>
+<button class="md:hidden text-primary z-50 p-2" id="menuBtn">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</nav>
+<!-- Mobile Menu Overlay -->
+<div class="fixed inset-0 bg-background/98 backdrop-blur-2xl md:hidden flex flex-col items-center justify-center gap-8 transition-all duration-500 transform -translate-y-full opacity-0 pointer-events-none z-[49]" id="mobileNav">
+<a class="text-3xl font-headline-md text-on-surface hover:text-primary transition-colors" href="#work">Work</a>
+<a class="text-3xl font-headline-md text-on-surface hover:text-primary transition-colors" href="#skills">Skills</a>
+<a class="text-3xl font-headline-md text-on-surface hover:text-primary transition-colors" href="#about">About</a>
+<a class="text-3xl font-headline-md text-on-surface hover:text-primary transition-colors" href="#experience">Experience</a>
+<a class="text-3xl font-headline-md text-on-surface hover:text-primary transition-colors" href="#contact">Contact</a>
+<button class="bg-primary-container text-on-primary-container px-10 py-4 rounded-full font-bold text-lg mt-4 active:scale-95 transition-transform">
+            Resume
+        </button>
+</div>
+</header>
+<main class="relative overflow-hidden">
+<!-- Hero Section -->
+<section class="relative min-h-screen flex flex-col justify-center items-center px-6 pt-32 pb-16 overflow-hidden" id="hero">
+<!-- Atmospheric Glow Background -->
+<div class="absolute top-1/4 -left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="absolute bottom-1/4 -right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="max-w-container-max mx-auto grid md:grid-cols-2 gap-16 items-center w-full">
+<div class="space-y-8 order-2 md:order-1">
+<div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-glass-surface border border-glass-border">
+<span class="w-2.5 h-2.5 rounded-full bg-primary pulse-glow"></span>
+<span class="font-label-md text-label-md text-on-surface-variant tracking-widest uppercase">OPEN TO OPPORTUNITIES</span>
+</div>
+<h1 class="font-display-hero text-display-hero-mobile md:text-display-hero text-on-surface leading-none">
+                    Saroj <span class="block text-primary">Aspiring Software Developer</span>
+                </h1>
+<div class="flex flex-wrap gap-x-4 gap-x-2 my-4 font-mono text-lg font-semibold text-secondary-color">
+    <span>Python</span>
+    <span class="text-on-surface-variant/40">.</span>
+    <span>MySQL</span>
+    <span class="text-on-surface-variant/40">.</span>
+    <span>DSA</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl break-words mt-2">
+                    Leveraging a strong foundation in core programming and database management while actively expanding into web frameworks like Django.
+                </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<a class="bg-primary-container text-on-primary-container font-bold px-8 py-4 rounded-full text-body-md hover:bg-primary transition-all active:scale-95 flex items-center gap-2" href="#work">
+                        View Projects
+                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<a href="./assests/docs/Saroj_Resume.pdf" 
+   download="Saroj_Resume.pdf" 
+   class="inline-block border border-glass-border hover:border-primary/50 bg-glass-surface text-on-surface font-bold px-8 py-4 rounded-full text-body-md transition-all active:scale-95 backdrop-blur-md text-center no-underline">
+    Download Resume
+</a>
+
+</div>
+<div class="flex items-center gap-6 pt-8 text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-[32px]" data-icon="code">code</span></a>
+<a class="hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-[32px]" data-icon="link">link</span></a>
+<a class="hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-[32px]" data-icon="school">school</span></a>
+</div>
+</div>
+<div class="relative order-1 md:order-2 flex justify-center">
+<div class="relative w-72 h-72 md:w-[480px] md:h-[480px]">
+<div class="absolute inset-0 rounded-3xl border-2 border-primary/20 rotate-6 translate-x-4 translate-y-4"></div>
+<div class="absolute inset-0 rounded-3xl border border-glass-border overflow-hidden bg-surface-container-low shadow-2xl">
+<img alt="Saroj Profile" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" src="./assests/images/profile.jpeg"/>
+</div>
+<div class="absolute -bottom-6 -left-6 glass-panel p-6 rounded-2xl border-l-4 border-l-primary max-w-full visible" style="opacity: 1; transform: translateY(0px); transition: 0.6s ease-out;">
+<p class="font-code-sm text-code-sm text-primary mb-1">Status</p>
+<p class="font-label-md text-label-md text-on-surface">5-Star Python Dev @HackerRank</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- About Me Section -->
+<section class="py-section-gap-mobile md:py-section-gap-desktop px-grid-gutter bg-surface-container-lowest" id="about">
+<div class="max-w-4xl mx-auto text-center space-y-12">
+<div class="flex flex-col items-center gap-6">
+<div class="w-32 h-32 rounded-full border-4 border-primary/30 overflow-hidden shadow-2xl">
+<img alt="Saroj Profile Circular" class="w-full h-full object-cover" src="./assests/images/profile.jpeg"/>
+</div>
+
+<h2 class="font-headline-lg text-headline-lg text-on-surface">About Me</h2>
+</div>
+<div class="glass-panel p-8 md:p-12 rounded-3xl text-left w-full visible" style="opacity: 1; transform: translateY(0px); transition: 0.6s ease-out;">
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                    I am an aspiring Software Developer and Data Science professional dedicated to building intelligent web applications and uncovering insights from data. Armed with a solid foundation in Python and MySQL, alongside an expanding toolkit in modern web frameworks like Django, I love taking data-driven projects from concept to deployment. As a fresher, I bring a high level of curiosity, a strong grasp of algorithmic concepts, and an absolute commitment to continuous learning. Ready to contribute to impactful software engineering solutions.
+                </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12 pt-12 border-t border-glass-border">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">BCA Graduate</h4>
+<p class="text-on-surface-variant">DIT University | CGPA 8.46</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Location</h4>
+<p class="text-on-surface-variant">Dehradun, India</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills Grid Section -->
+<section class="py-section-gap-mobile md:py-section-gap-desktop px-grid-gutter relative" id="skills">
+<div class="max-w-container-max mx-auto space-y-16">
+<div class="flex flex-col items-center text-center space-y-4">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Technical Stack</h2>
+<p class="text-on-surface-variant max-w-2xl">Tools, frameworks, and methodologies I use to bring data and web projects to life.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Languages -->
+<div class="glass-panel p-8 rounded-3xl group hover:border-primary/40 transition-colors w-full visible" style="opacity: 1; transform: translateY(0px); transition: 0.6s ease-out;">
+<div class="flex items-center gap-3 mb-6 text-primary">
+<span class="material-symbols-outlined" data-icon="code">code</span>
+<h3 class="font-bold text-headline-md text-2xl">Languages</h3>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="tech-tag px-3 py-1.5 rounded-full font-code-sm text-code-sm text-on-surface">Python</span>
+<span class="tech-tag px-3 py-1.5 rounded-full font-code-sm text-code-sm text-on-surface">JavaScript</span>
+<span class="tech-tag px-3 py-1.5 rounded-full font-code-sm text-code-sm text-on-surface">SQL</span>
+<span class="tech-tag px-3 py-1.5 rounded-full font-code-sm text-code-sm text-on-surface">HTML5</span>
+<span class="tech-tag px-3 py-1.5 rounded-full font-code-sm text-code-sm text-on-surface">CSS3</span>
+</div>
+</div>
+<!-- Frameworks -->
+<div class="glass-panel p-8 rounded-3xl group hover:border-primary/40 transition-colors w-full visible" style="opacity: 1; transform: translateY(0px); transition: 0.6s ease-out;">
+<div class="flex items-start gap-3 mb-6 text-primary">
+<span class="material-symbols-outlined text-headline-md pt-1" data-icon="developer_board">developer_board</span>
+<h3 class="font-bold text-headline-md text-2xl">Frameworks & Tools</h3>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="tech-tag px-3 py-1.5 rounded-full font-code-sm text-code-sm text-on-surface">Streamlit</span>
+<span class="tech-tag px-3 py-1.5 rounded-full font-code-sm text-code-sm text-on-surface">Django</span>
+<span class="tech-tag px-3 py-1.5 rounded-full font-code-sm text-code-sm text-on-surface">Bootstrap</span>
+<span class="tech-tag px-3 py-1.5 rounded-full font-code-sm text-code-sm text-on-surface">Git</span>
+</div>
+</div>
+<!-- Libraries -->
+<div class="glass-panel p-8 rounded-3xl group hover:border-primary/40 transition-colors w-full visible" style="opacity: 1; transform: translateY(0px); transition: 0.6s ease-out;">
+<div class="flex items-start gap-3 mb-6 text-primary">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<h3 class="font-bold text-headline-md text-2xl">Libraries</h3>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="tech-tag px-3 py-1.5 rounded-full font-code-sm text-code-sm text-on-surface">Pandas</span>
+<span class="tech-tag px-3 py-1.5 rounded-full font-code-sm text-code-sm text-on-surface">NumPy</span>
+<span class="tech-tag px-3 py-1.5 rounded-full font-code-sm text-code-sm text-on-surface">Matplotlib</span>
+<span class="tech-tag px-3 py-1.5 rounded-full font-code-sm text-code-sm text-on-surface">Seaborn</span>
+</div>
+</div>
+<!-- Concepts -->
+<div class="glass-panel p-8 rounded-3xl group hover:border-primary/40 transition-colors w-full visible" style="opacity: 1; transform: translateY(0px); transition: 0.6s ease-out;">
+<div class="flex items-center gap-3 mb-6 text-primary">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<h3 class="font-bold text-headline-md text-2xl">Concepts</h3>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="tech-tag px-3 py-1.5 rounded-full font-code-sm text-code-sm text-on-surface">REST APIs</span>
+<span class="tech-tag px-3 py-1.5 rounded-full font-code-sm text-code-sm text-on-surface">CRUD</span>
+<span class="tech-tag px-3 py-1.5 rounded-full font-code-sm text-code-sm text-on-surface">Responsive Design</span>
+<span class="tech-tag px-3 py-1.5 rounded-full font-code-sm text-code-sm text-on-surface">DB Management</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Featured Projects Section -->
+<section class="py-section-gap-mobile md:py-section-gap-desktop px-grid-gutter bg-surface-container-lowest" id="work">
+<div class="max-w-container-max mx-auto space-y-16 w-full">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Featured Projects</h2>
+<p class="text-on-surface-variant max-w-xl mt-4">Selected works showcasing integration of AI and robust backend systems.</p>
+</div>
+<div class="flex gap-4">
+<button class="w-12 h-12 rounded-full border border-glass-border flex items-center justify-center hover:bg-glass-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-glass-border flex items-center justify-center hover:bg-glass-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Project 1 -->
+<div class="flex flex-col glass-panel rounded-3xl overflow-hidden group visible" style="opacity: 1; transform: translateY(0px); transition: 0.6s ease-out;">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A clean, minimalist UI screenshot of a digital quiz application with glowing AI elements, featuring soft emerald accents on a dark slate dashboard. The interface shows generated questions and analytics charts, styled with modern glassmorphism panels and crisp Geist typography." src="./assests/images/project1.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<a class="bg-primary text-on-primary font-bold px-6 py-2 rounded-full flex items-center gap-2" href="https://note2quiz.onrender.com/" target="_blank">
+                                View Project <span class="material-symbols-outlined text-sm" data-icon="open_in_new">open_in_new</span>
+</a>
+</div>
+</div>
+<div class="p-8 space-y-4 flex-grow">
+<div class="flex items-center gap-2 text-primary font-code-sm text-code-sm">
+<span class="">AI Engineering</span>
+<span class="">•</span>
+<span class="">2025</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Note2Quiz</h3>
+<p class="text-on-surface-variant">AI Powered Question Generation System using Gemini API for intelligent content extraction.</p>
+<div class="flex flex-wrap gap-2 pt-4">
+<span class="tech-tag px-3 py-1 rounded-full text-xs">Python</span>
+<span class="tech-tag px-3 py-1 rounded-full text-xs">Streamlit</span>
+<span class="tech-tag px-3 py-1 rounded-full text-xs">Gemini API</span>
+<span class="tech-tag px-3 py-1 rounded-full text-xs">Pandas</span>
+</div>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="flex flex-col glass-panel rounded-3xl overflow-hidden group visible" style="opacity: 1; transform: translateY(0px); transition: 0.6s ease-out;">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A professional job portal web interface displayed on a laptop screen, featuring a dark mode theme with primary green button accents. The layout includes structured job listings, search filters, and an application tracking sidebar, all utilizing clean grid layouts and high-contrast typography." src="./assests/images/project2.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<a class="bg-primary text-on-primary font-bold px-6 py-2 rounded-full flex items-center gap-2" href="https://job-portal-application-294a.onrender.com/" target="_blank">
+                                View Project <span class="material-symbols-outlined text-sm" data-icon="open_in_new">open_in_new</span>
+</a>
+</div>
+</div>
+<div class="p-8 space-y-4 flex-grow">
+<div class="flex items-center gap-2 text-primary font-code-sm text-code-sm">
+<span class="">Full Stack</span>
+<span class="">•</span>
+<span class="">2026</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Job Portal Web App</h3>
+<p class="text-on-surface-variant">A robust platform for connecting talent with opportunities, built with Flask and SQLite.</p>
+<div class="flex flex-wrap gap-2 pt-4">
+<span class="tech-tag px-3 py-1 rounded-full text-xs">Flask</span>
+<span class="tech-tag px-3 py-1 rounded-full text-xs">SQLite</span>
+<span class="tech-tag px-3 py-1 rounded-full text-xs">Bootstrap</span>
+</div>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="flex flex-col glass-panel rounded-3xl overflow-hidden group visible" style="opacity: 1; transform: translateY(0px); transition: 0.6s ease-out;">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A modern, responsive e-commerce frontend showcasing high-end electronics. The design features large high-resolution images, glassmorphism product cards, and a sophisticated navigation bar with subtle micro-animations. Colors are deep slate with vibrant emerald highlights for call-to-action buttons." src="./assests/images/project3.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<a class="bg-primary text-on-primary font-bold px-6 py-2 rounded-full flex items-center gap-2" href="https://e-commerce-fronted.netlify.app/" target="_blank">
+                                View Project <span class="material-symbols-outlined text-sm" data-icon="open_in_new">open_in_new</span>
+</a>
+</div>
+</div>
+<div class="p-8 space-y-4 flex-grow">
+<div class="flex items-center gap-2 text-primary font-code-sm text-code-sm">
+<span class="">Frontend</span>
+<span class="">•</span>
+<span class="">2025</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">E-Commerce UI</h3>
+<p class="text-on-surface-variant">Responsive frontend interface designed for premium shopping experiences across devices.</p>
+<div class="flex flex-wrap gap-2 pt-4">
+<span class="tech-tag px-3 py-1 rounded-full text-xs">HTML5</span>
+<span class="tech-tag px-3 py-1 rounded-full text-xs">CSS3</span>
+<span class="tech-tag px-3 py-1 rounded-full text-xs">JS</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Certifications Section -->
+<section class="py-section-gap-mobile md:py-section-gap-desktop px-grid-gutter bg-surface-container-lowest" id="certs">
+    <div class="max-w-container-max mx-auto space-y-16">
+        <div class="flex flex-col items-center text-center space-y-4">
+            <h2 class="font-headline-lg text-headline-lg text-on-surface">Certifications & Badges</h2>
+            <p class="text-on-surface-variant max-w-2xl">Credentials earned through structured learning and hands-on assessments.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <div class="glass-panel p-6 rounded-2xl flex items-start gap-4 hover:border-primary/40 transition-colors">
+                <div class="w-2.5 h-2.5 rounded-full bg-primary mt-1.5 shrink-0 pulse-glow"></div>
+                <div>
+                    <p class="font-bold text-on-surface text-sm leading-tight mb-1">Introduction to Python</p>
+                    <p class="font-code-sm text-code-sm text-on-surface-variant">Analytics Vidhya · 2026</p>
+                </div>
+            </div>
+
+            <div class="glass-panel p-6 rounded-2xl flex items-start gap-4 hover:border-primary/40 transition-colors">
+                <div class="w-2.5 h-2.5 rounded-full bg-primary mt-1.5 shrink-0 pulse-glow"></div>
+                <div>
+                    <p class="font-bold text-on-surface text-sm leading-tight mb-1">Python — 5 Stars Badge</p>
+                    <p class="font-code-sm text-code-sm text-on-surface-variant">HackerRank · 2026</p>
+                </div>
+            </div>
+
+            <div class="glass-panel p-6 rounded-2xl flex items-start gap-4 hover:border-primary/40 transition-colors">
+                <div class="w-2.5 h-2.5 rounded-full bg-primary mt-1.5 shrink-0 pulse-glow"></div>
+                <div>
+                    <p class="font-bold text-on-surface text-sm leading-tight mb-1">SQL & Relational Databases 101</p>
+                    <p class="font-code-sm text-code-sm text-on-surface-variant">Cognitive Class · 2026</p>
+                </div>
+            </div>
+
+            <div class="glass-panel p-6 rounded-2xl flex items-start gap-4 hover:border-primary/40 transition-colors">
+                <div class="w-2.5 h-2.5 rounded-full bg-primary mt-1.5 shrink-0 pulse-glow"></div>
+                <div>
+                    <p class="font-bold text-on-surface text-sm leading-tight mb-1">Essential SQL Skills</p>
+                    <p class="font-code-sm text-code-sm text-on-surface-variant">Analytics Vidhya · 2025</p>
+                </div>
+            </div>
+
+            <div class="glass-panel p-6 rounded-2xl flex items-start gap-4 hover:border-primary/40 transition-colors">
+                <div class="w-2.5 h-2.5 rounded-full bg-primary mt-1.5 shrink-0 pulse-glow"></div>
+                <div>
+                    <p class="font-bold text-on-surface text-sm leading-tight mb-1">Foundations for Data Science</p>
+                    <p class="font-code-sm text-code-sm text-on-surface-variant">Analytics Vidhya · 2025</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- Experience Section -->
+<section class="py-section-gap-mobile md:py-section-gap-desktop px-grid-gutter relative overflow-hidden" id="experience">
+<div class="absolute top-1/2 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[100px]"></div>
+<div class="max-w-4xl mx-auto space-y-16">
+<h2 class="font-headline-lg text-headline-lg text-on-surface text-center">Professional Journey</h2>
+<div class="space-y-12 relative before:absolute before:left-8 md:before:left-1/2 before:w-px before:h-full before:bg-glass-border">
+<!-- Experience 1 -->
+<div class="relative flex flex-col md:flex-row items-center gap-8 group">
+<div class="absolute left-8 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-primary ring-4 ring-primary/20 z-10"></div>
+<div class="w-full md:w-1/2 md:text-right pr-0 md:pr-16 pl-20 md:pl-0">
+<p class="font-code-sm text-code-sm text-primary mb-2">Apr 2026 - May 2026</p>
+<h3 class="text-xl font-bold text-on-surface">Python Developer Intern</h3>
+<p class="text-on-surface-variant">Intelmetrics Solutions</p>
+</div>
+<div class="w-full md:w-1/2 pl-20 md:pl-16">
+<div class="glass-panel p-6 rounded-2xl group-hover:border-primary/30 transition-colors visible" style="opacity: 1; transform: translateY(0px); transition: 0.6s ease-out;">
+<p class="text-sm leading-relaxed text-on-surface-variant">I completed a Python internship where I focused on strengthening my programming fundamentals and problem-solving skills. I took quizzes after every module to test my knowledge, built small projects to practice my coding, and finished by developing a larger web application. This experience helped me learn how to write clean logic, find and fix bugs, and work with databases.</p>
+</div>
+</div>
+</div>
+<!-- Experience 2 -->
+<div class="relative flex flex-col md:flex-row items-center gap-8 group">
+<div class="absolute left-8 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-primary ring-4 ring-primary/20 z-10"></div>
+<div class="w-full md:w-1/2 md:text-right pr-0 md:pr-16 pl-20 md:pl-0 order-2 md:order-1">
+<div class="glass-panel p-6 rounded-2xl group-hover:border-primary/30 transition-colors visible" style="opacity: 1; transform: translateY(0px); transition: 0.6s ease-out;">
+<p class="text-sm leading-relaxed text-on-surface-variant">I completed a web development internship where I focused on strengthening my frontend programming fundamentals. I practiced by building interactive user interfaces and small frontend projects using HTML, CSS, JavaScript, and Bootstrap. To finish the program, I developed a responsive e-commerce website with product listings, a shopping cart, and checkout pages.</p>
+</div>
+</div>
+<div class="w-full md:w-1/2 pl-20 md:pl-16 order-1 md:order-2">
+<p class="font-code-sm text-code-sm text-primary mb-2">Jul 2025 - Sep 2025</p>
+<h3 class="text-xl font-bold text-on-surface">Web Dev Intern</h3>
+<p class="text-on-surface-variant">iStudio</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-section-gap-mobile md:py-section-gap-desktop px-grid-gutter bg-surface-container-low" id="contact">
+<div class="max-w-container-max mx-auto grid lg:grid-cols-2 gap-16">
+<div class="space-y-12">
+<div class="space-y-4">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Let's Connect</h2>
+<p class="text-on-surface-variant text-body-lg">I am actively looking for entry-level Software Developer or Data Science opportunities. If you are looking for a dedicated team member who is ready to learn, write clean code, and solve problems, I would love to connect!</p>
+</div>
+<div class="space-y-8">
+<div class="flex items-center gap-6 flex-wrap">
+<div class="w-14 h-14 rounded-2xl bg-glass-surface flex items-center justify-center text-primary border border-glass-border">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Email</p>
+<a class="text-body-lg font-bold text-on-surface hover:text-primary transition-colors break-words" href="mailto:sarojpanwar264@gmail.com">sarojpanwar264@gmail.com</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="w-14 h-14 rounded-2xl bg-glass-surface flex items-center justify-center text-primary border border-glass-border">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Location</p>
+<p class="text-body-lg font-bold text-on-surface">Dehradun, India</p>
+</div>
+</div>
+</div>
+</div>
+<div class="glass-panel p-10 rounded-3xl visible" style="opacity: 1; transform: translateY(0px); transition: 0.6s ease-out;">
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Full Name</label>
+<input class="w-full bg-background border border-glass-border rounded-xl px-4 py-3 text-on-surface focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="John Doe" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Email Address</label>
+<input class="w-full bg-background border border-glass-border rounded-xl px-4 py-3 text-on-surface focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="john@example.com" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Message</label>
+<textarea class="w-full bg-background border border-glass-border rounded-xl px-4 py-3 text-on-surface focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all resize-none" placeholder="How can I help you?" rows="4"></textarea>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container font-bold py-4 rounded-xl hover:bg-primary transition-all active:scale-[0.98] flex items-center justify-center gap-2" type="submit">
+                        Send Message
+                        <span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-glass-border">
+<div class="flex flex-col md:flex-row justify-between items-center px-grid-gutter max-w-container-max mx-auto py-16 gap-8">
+<div class="space-y-4 text-center md:text-left">
+<div class="flex items-center gap-2 justify-center md:justify-start">
+<span class="material-symbols-outlined text-primary" data-icon="terminal">terminal</span>
+<span class="text-primary font-bold text-headline-md tracking-tighter">Saroj</span>
+</div>
+
+</div>
+<div class="flex flex-col items-center md:items-end gap-6">
+<div class="flex gap-8">
+<a class="text-outline hover:text-secondary transition-colors font-label-md text-label-md" target="_blank" href="https://github.com/SarojPanwar">GitHub</a>
+<a class="text-outline hover:text-secondary transition-colors font-label-md text-label-md" target="_blank" href="https://www.linkedin.com/in/saroj-panwar">LinkedIn</a>
+<a class="text-outline hover:text-secondary transition-colors font-label-md text-label-md" target="_blank" href="mailto:sarojpanwar264@gmail.com">Email</a>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-code-sm text-code-sm">
+
+</div>
+</div>
+</div>
+</footer>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Scroll Reveal Logic
+        const reveals = document.querySelectorAll('.glass-panel, .scroll-reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, { threshold: 0.1 });
+
+        reveals.forEach(reveal => {
+            reveal.style.opacity = "0";
+            reveal.style.transform = "translateY(20px)";
+            reveal.style.transition = "all 0.6s ease-out";
+            observer.observe(reveal);
+        });
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-xl', 'bg-background/95');
+            } else {
+                header.classList.remove('shadow-xl', 'bg-background/95');
+            }
+        });
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        const menuLinks = mobileNav.querySelectorAll('a, button');
+        const menuIcon = menuBtn.querySelector('.material-symbols-outlined');
+
+        function toggleMenu() {
+            const isOpen = mobileNav.classList.toggle('active');
+            // Toggle visibility classes
+            if (isOpen) {
+                mobileNav.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                mobileNav.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+                menuIcon.textContent = 'close';
+                document.body.style.overflow = 'hidden';
+            } else {
+                mobileNav.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                mobileNav.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+                menuIcon.textContent = 'menu';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        menuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleMenu();
+        });
+
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (mobileNav.classList.contains('active')) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        // Close menu on resize if above mobile breakpoint
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768 && mobileNav.classList.contains('active')) {
+                toggleMenu();
+            }
+        });
+    });
+</script>
+</body></html>
