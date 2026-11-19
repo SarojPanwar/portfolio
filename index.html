@@ -778,18 +778,23 @@
 </div>
 </div>
 <div class="glass-panel p-10 rounded-3xl visible" style="opacity: 1; transform: translateY(0px); transition: 0.6s ease-out;">
-<form class="space-y-6">
+<form name="contact"
+    method="POST"
+    data-netlify="true"
+    class="space-y-6">
+<!-- Required for Netlify -->
+ <input type="hidden" name="form-name" value="contact"/>
 <div class="space-y-2">
-<label class="font-label-md text-label-md text-on-surface-variant">Full Name</label>
-<input class="w-full bg-background border border-glass-border rounded-xl px-4 py-3 text-on-surface focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="John Doe" type="text"/>
+<label for="name" class="font-label-md text-label-md text-on-surface-variant">Full Name</label>
+<input id="name" name="name" class="w-full bg-background border border-glass-border rounded-xl px-4 py-3 text-on-surface focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="John Doe" type="text" type="text" required/>
 </div>
 <div class="space-y-2">
-<label class="font-label-md text-label-md text-on-surface-variant">Email Address</label>
-<input class="w-full bg-background border border-glass-border rounded-xl px-4 py-3 text-on-surface focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="john@example.com" type="email"/>
+<label for="email" class="font-label-md text-label-md text-on-surface-variant">Email Address</label>
+<input id="email" name="email" class="w-full bg-background border border-glass-border rounded-xl px-4 py-3 text-on-surface focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="john@example.com" type="email" required/>
 </div>
 <div class="space-y-2">
-<label class="font-label-md text-label-md text-on-surface-variant">Message</label>
-<textarea class="w-full bg-background border border-glass-border rounded-xl px-4 py-3 text-on-surface focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all resize-none" placeholder="How can I help you?" rows="4"></textarea>
+<label for="message" class="font-label-md text-label-md text-on-surface-variant">Message</label>
+<textarea id="message" name="message" class="w-full bg-background border border-glass-border rounded-xl px-4 py-3 text-on-surface focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all resize-none" placeholder="How can I help you?" rows="4" required></textarea>
 </div>
 <button class="w-full bg-primary-container text-on-primary-container font-bold py-4 rounded-xl hover:bg-primary transition-all active:scale-[0.98] flex items-center justify-center gap-2" type="submit">
                         Send Message
